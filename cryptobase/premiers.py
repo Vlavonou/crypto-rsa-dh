@@ -9,7 +9,7 @@ Lancement, depuis la racine du projet :
 import secrets 
 import math
 
-
+def verification_premier (n):
     """ La première fonction "Verification_premier" dit si n est premier en essayant les diviseurs un par un.
 
     Méthode exacte mais beaucoup trop lente pour de grands nombres.
@@ -19,7 +19,6 @@ import math
     Retour : True si n est premier, False sinon.
 
     """
-def verification_premier (n):
     if n < 2:
         return False
     for i in range(2, math.isqrt(n) + 1):
@@ -28,6 +27,7 @@ def verification_premier (n):
     return True
 
 
+def decomposer_puissance_de_2(n):
     """ La fonction "decomoser_puissance_de_2"  écrit n - 1 sous la forme 2^s * d, avec d impair et s le nombre de divisions par 2 éffectuées.
 
     Exemple : n = 41, donc n - 1 = 40 = 2 * 2 * 2 * 5 = 2^3 * 5, d'où s = 3 et d = 5.
@@ -36,7 +36,6 @@ def verification_premier (n):
     Retour : le couple (s, d).
 
     """
-def decomposer_puissance_de_2(n):
     d = n - 1
     s = 0
     while d % 2 == 0:
@@ -45,6 +44,7 @@ def decomposer_puissance_de_2(n):
     return s, d
 
 
+def un_tour(a, n, s, d):
     """ La fonction "un_tour" fait un tour de Miller-Rabin avec le témoin a.
 
     Si n est premier, alors soit a^d vaut 1 ou n-1 (modulo n), soit n-1
@@ -59,7 +59,6 @@ def decomposer_puissance_de_2(n):
         False : n est composé, c'est certain.
         True  : n passe ce tour (ce n'est pas encore une preuve).
     """
-def un_tour(a, n, s, d):
     x =  pow(a, d, n) # a^d modulo n.
     if x ==1 or x == n-1:
         return True
@@ -70,6 +69,7 @@ def un_tour(a, n, s, d):
     return False
 
 
+def miller_rabin(n, tours=40):
     """Test de primalité probabiliste de Miller-Rabin.
 
     Paramètres :
@@ -81,7 +81,6 @@ def un_tour(a, n, s, d):
         True  : n est probablement premier. Le risque qu'un composé
                 soit accepté est au plus de 1 sur 4^tours.
     """   
-def miller_rabin(n, tours=40):
     if n < 2 :
         return False
     if n == 2 or n == 3:
@@ -95,24 +94,23 @@ def miller_rabin(n, tours=40):
             return False
     return True
 
+    
+def tirage_aleatoire(bits):
     """ La fonction "tirage_aleatoire" tire un nombre impair d'exactement `bits` bits et fait en sorte que le premier et le
     dernier bits soient fixés à 1.
 
     Paramètre : bits, la taille voulue (au moins 2).
     Retour : un entier aléatoire, pas forcément premier.
     """
-def tirage_aleatoire(bits):
     n = secrets.randbits(bits) | (1 << (bits -1)) | 1
     return n
 
-
-
+def generer_premier(bits):
     """ La fonction "generer_premier" génère un nombre probablement premier de `bits` bits.
 
     Paramètre : bits, la taille voulue (au moins 2).
     Retour : un entier qui a passé le test de Miller-Rabin.
     """
-def generer_premier(bits):
     n = tirage_aleatoire(bits)
     while not miller_rabin(n):
         n = tirage_aleatoire(bits)
