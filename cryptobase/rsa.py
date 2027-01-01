@@ -32,21 +32,6 @@ def choix_e(phi) :
     return e
 
 
-def exponentielle_modulaire(base, exposant, modulo): #https://www.youtube.com/watch?v=8r4-5k-o1QE&t=221s
-    if exposant == 0 :
-        return 1 % modulo
-    C = base % modulo
-    i = 1
-    binaire = format(exposant, 'b')
-
-    while i < len(binaire) :
-        if binaire[i] == '1' :
-            C = ((C**2) * base ) % modulo
-        else :
-            C = (C**2) % modulo
-        i = i + 1
-    return C
-
 if __name__ == "__main__":
     # Bloc 1 : génération en taille réelle (p et q de 512 bits)
     p = generer_premier(512)

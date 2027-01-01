@@ -1,4 +1,8 @@
 def pgcd(a, b) :
+    """
+    Cette fonction calcule le plus grand commun diviseur (pgcd) de deux entiers a et b en utilisant l'algorithme d'Euclide.
+    Elle prend en entrée deux entiers a et b, et retourne le pgcd de a
+    """
     while b != 0:
         r = a % b
         a = b
@@ -7,6 +11,12 @@ def pgcd(a, b) :
 
 
 def euclide_etendu(a, b):
+    """
+    Cette fonction implémente l'algorithme d'Euclide étendu pour calculer le pgcd de 
+    deux entiers a et b, ainsi que les coefficients de Bézout associés.
+    Elle prend en entrée deux entiers a et b, et retourne un tuple (pgcd, u) 
+    où pgcd est le plus grand commun diviseur de a et b, et u est le coefficient de Bézout associé à a.
+    """
     u_a = 1
     u_b = 0
 
@@ -26,11 +36,35 @@ def euclide_etendu(a, b):
 
 
 def inverse_modulaire(e, phi):
+    """
+     Cette fonction calcule l'inverse modulaire de e modulo phi en utilisant l'algorithme d'Euclide étendu.
+     Elle prend en entrée deux entiers e et phi, et retourne l'inverse modulaire de e modulo phi. 
+     Si e n'a pas d'inverse modulo phi, elle lève une exception ValueError.
+    """
     resultat_pgcd, d = euclide_etendu(e, phi)
     if resultat_pgcd != 1:
         raise ValueError("e n'a pas d'inverse modulo phi")
     return d % phi
 
+    
+def exponentielle_modulaire(base, exposant, modulo): #https://www.youtube.com/watch?v=8r4-5k-o1QE&t=221s
+    """
+    Cette fonction calcule l'exponentiation modulaire de base à la puissance exposant modulo modulo en utilisant l'algorithme d'exponentiation rapide.
+    Elle prend en entrée trois entiers base, exposant et modulo, et retourne le résultat de base^exposant mod modulo.
+    """
+    if exposant == 0 :
+        return 1 % modulo
+    C = base % modulo
+    i = 1
+    binaire = format(exposant, 'b')
+
+    while i < len(binaire) :
+        if binaire[i] == '1' :
+            C = ((C**2) * base ) % modulo
+        else :
+            C = (C**2) % modulo
+        i = i + 1
+    return C
 
 if __name__ == "__main__":
     # Bloc 1 : exemple connu d'Euclide étendu et de l'inverse
