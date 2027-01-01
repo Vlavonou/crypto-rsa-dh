@@ -54,17 +54,17 @@ def exponentielle_modulaire(base, exposant, modulo): #https://www.youtube.com/wa
     """
     if exposant == 0 :
         return 1 % modulo
-    C = base % modulo
+    resultat = base % modulo
     i = 1
     binaire = format(exposant, 'b')
 
     while i < len(binaire) :
         if binaire[i] == '1' :
-            C = ((C**2) * base ) % modulo
+            resultat = ((resultat**2) * base ) % modulo
         else :
-            C = (C**2) % modulo
+            resultat = (resultat**2) % modulo
         i = i + 1
-    return C
+    return resultat
 
 if __name__ == "__main__":
     # Bloc 1 : exemple connu d'Euclide étendu et de l'inverse
