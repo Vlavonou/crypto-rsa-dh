@@ -21,7 +21,7 @@ def calculer_n_et_phi(p, q):
 
 def choix_e(phi) :
     """
-    La fonction "choix_e" choisit un exposant e aléatoire premier avec phi. Pour cela, elle tire un nombre aléatoire à phi 
+    La fonction "choix_e" essaie d'abord e = 65537, puis choisit un exposant e aléatoire premier avec phi si 65537 est plus petit que phi. Pour cela, elle tire un nombre aléatoire à phi 
     en utilisant la fonction "tirage_aleatoire" contenue dans le fichier cryptobase/premiers.py, et vérifie que pgcd(e, phi) = 1.
     Si ce n'est pas le cas, elle tire un autre nombre aléatoire jusqu'à ce qu'elle trouve un e premier avec phi. 
     """

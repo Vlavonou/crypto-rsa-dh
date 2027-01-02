@@ -117,12 +117,16 @@ def generer_premier(bits):
     return n
 
 if __name__ == "__main__":
+    
     p = generer_premier(512)
     q = generer_premier(512)
     while p == q:
         q = generer_premier(512)
     print (p, "et", q)
     print(p.bit_length(), "bits et", q.bit_length(), "bits")
+    
+
+    #print (verification_premier(479))
 
 
     """
